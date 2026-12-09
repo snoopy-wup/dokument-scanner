@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dokument-Scanner</title>
+  <meta name="description" content="Dokumente mit dem iPhone scannen und als PDF mit Maximalgröße speichern – komplett offline auf dem Gerät.">
+  <meta name="theme-color" content="#1565c0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Scanner">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="scanner.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon-192.png" alt="" width="48" height="48">
+      <div>
+        <h1>Dokument-Scanner</h1>
+        <p class="sub">Alles passiert auf deinem Gerät – kein Bild wird hochgeladen.</p>
+      </div>
+    </header>
+
+    <section id="install-card" class="card install" hidden>
+      <p>Als App installieren: eigenes Symbol auf dem Home-Bildschirm, funktioniert offline.</p>
+      <button id="install" class="primary">App installieren</button>
+    </section>
+    <section id="ios-install" class="card install" hidden>
+      <p>Tipp: In Safari auf <b>Teilen</b> <span aria-hidden="true">⬆︎</span> → <b>„Zum Home-Bildschirm“</b> tippen –
+        dann startet der Scanner wie eine normale App.</p>
+      <button type="button" id="ios-install-close" class="small">Ausblenden</button>
+    </section>
+
+    <section class="card">
+      <label class="primary button scan-btn" for="cam">
+        <input id="cam" type="file" accept="image/*" capture="environment">
+        📷 Seite scannen
+      </label>
+      <label class="secondary button" for="pick">
+        <input id="pick" type="file" accept="image/*" multiple>
+        Aus Fotos / Dateien hinzufügen
+      </label>
+
+      <div id="pages-wrap" hidden>
+        <div class="pages-head">
+          <h2 id="pages-title">Seiten</h2>
+          <button type="button" id="clear-pages" class="small">Alle löschen</button>
+        </div>
+        <p class="info">Seite antippen = Ecken anpassen.</p>
+        <div id="pages" class="pages"></div>
+      </div>
+      <p id="scan-status" class="info" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <label for="name">Dateiname</label>
+        <input id="name" type="text" class="name-input" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row">
+        <label for="maxmb">Maximale Größe</label>
+        <div class="input-unit">
+          <input id="maxmb" type="number" inputmode="decimal" min="0.05" step="0.1" value="2">
+          <span>MB</span>
+        </div>
+      </div>
+      <div class="presets" id="presets">
+        <button type="button" data-mb="0.5">0,5</button>
+        <button type="button" data-mb="1">1</button>
+        <button type="button" data-mb="2">2</button>
+        <button type="button" data-mb="5">5</button>
+        <button type="button" data-mb="10">10</button>
+      </div>
+
+      <fieldset class="row">
+        <legend>Farbe</legend>
+        <div class="segmented">
+          <input type="radio" name="color" id="c-color" value="color" checked>
+          <label for="c-color">Farbe</label>
+          <input type="radio" name="color" id="c-gray" value="gray">
+          <label for="c-gray">Graustufen</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="row">
+        <legend>Bild</legend>
+        <div class="segmented">
+          <input type="radio" name="filter" id="f-doc" value="doc" checked>
+          <label for="f-doc">Aufhellen</label>
+          <input type="radio" name="filter" id="f-orig" value="orig">
+          <label for="f-orig">Original</label>
+        </div>
+      </fieldset>
+
+      <label class="check ocr-check">
+        <input type="checkbox" id="opt-ocr">
+        <span>Durchsuchbar machen (Texterkennung)</span>
+      </label>
+      <p id="ocr-info" class="info ocr-info" hidden></p>
+
+      <button id="go" class="primary" disabled>PDF erstellen</button>
+      <button id="cancel" class="secondary" hidden>Abbrechen</button>
+
+      <div id="progress-wrap" hidden>
+        <progress id="progress" max="100" value="0"></progress>
+        <p id="status" class="info"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Speichern</h2>
+      <label class="check">
+        <input type="checkbox" id="opt-preview">
+        <span>Neue PDF vor dem Speichern / Teilen anzeigen</span>
+      </label>
+      <div id="default-folder-row" class="folder-row" hidden>
+        <span>Standardordner: <b id="default-folder-name">keiner</b></span>
+        <span class="folder-actions">
+          <button type="button" id="pick-default" class="small">Festlegen …</button>
+          <button type="button" id="clear-default" class="small" hidden>Entfernen</button>
+        </span>
+      </div>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <h2 id="result-title">Fertig</h2>
+      <p id="result-text"></p>
+
+      <div id="preview-wrap" hidden>
+        <p class="info" id="preview-info">Vorschau der neuen PDF:</p>
+        <div id="preview" class="preview"></div>
+      </div>
+
+      <div id="save-area" hidden>
+        <label for="target" class="block-label">Speichern in</label>
+        <select id="target"></select>
+        <button id="save" class="primary">Speichern</button>
+        <button type="button" id="make-default" class="link" hidden>Diesen Ordner als Standardordner festlegen</button>
+      </div>
+
+      <div class="buttons">
+        <button id="share" class="primary" hidden>In Dateien sichern / Teilen …</button>
+        <a id="download" class="secondary button" download>Herunterladen</a>
+      </div>
+      <p id="share-hint" class="info" hidden>Im Teilen-Menü <b>„In Dateien sichern“</b> wählen und den Ordner aussuchen
+        (iCloud Drive, „Auf meinem iPhone“ …).</p>
+      <p id="save-info" class="info" hidden></p>
+      <button id="new-scan" class="secondary">Neuer Scan</button>
+    </section>
+
+    <p class="hint">
+      Tipp: Das Blatt auf eine dunkle Unterlage legen – dann werden die Ränder automatisch erkannt.
+      Die PDF enthält die Seiten als Bilder – mit „Durchsuchbar machen“ zusätzlich den erkannten Text (unsichtbar, zum Suchen und Kopieren).
+      <br><a href="../">→ PDF-Verkleinerer</a>
+    </p>
+  </main>
+
+  <!-- Ecken-Editor (Vollbild) -->
+  <div id="editor" class="editor" hidden>
+    <div class="editor-top">Ecken auf die Blattränder ziehen</div>
+    <div id="editor-stage" class="editor-stage">
+      <canvas id="editor-canvas"></canvas>
+      <canvas id="loupe" class="loupe" width="240" height="240" hidden></canvas>
+      <div id="editor-busy" class="editor-busy" hidden>Verarbeite …</div>
+    </div>
+    <div class="editor-bar">
+      <button type="button" id="ed-cancel" class="ed-btn">Abbrechen</button>
+      <button type="button" id="ed-full" class="ed-btn">Ganzes Bild</button>
+      <button type="button" id="ed-ok" class="ed-btn ok">Übernehmen</button>
+    </div>
+  </div>
+
+  <script type="module" src="scanner.js"></script>
+</body>
+</html>

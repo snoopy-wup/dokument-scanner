@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PDF-Verkleinerer</title>
+  <meta name="description" content="Verkleinert PDF-Dateien auf eine gewünschte Maximalgröße – komplett offline auf dem Gerät.">
+  <meta name="theme-color" content="#c62828">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PDF klein">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon-192.png" alt="" width="48" height="48">
+      <div>
+        <h1>PDF-Verkleinerer</h1>
+        <p class="sub">Alles passiert auf deinem Gerät – keine Datei wird hochgeladen.</p>
+      </div>
+    </header>
+
+    <section id="install-card" class="card install" hidden>
+      <p>Als Programm installieren: eigenes Fenster, Startmenü-Eintrag, funktioniert offline.</p>
+      <button id="install" class="primary">App installieren</button>
+    </section>
+
+    <section class="card">
+      <label id="drop" class="drop" for="file">
+        <input id="file" type="file" accept="application/pdf,.pdf">
+        <span class="drop-icon" aria-hidden="true">📄</span>
+        <span id="drop-text">PDF auswählen oder hierher ziehen</span>
+      </label>
+      <p id="file-info" class="info" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <label for="maxmb">Maximale Größe</label>
+        <div class="input-unit">
+          <input id="maxmb" type="number" inputmode="decimal" min="0.05" step="0.1" value="2">
+          <span>MB</span>
+        </div>
+      </div>
+      <div class="presets" id="presets">
+        <button type="button" data-mb="0.5">0,5</button>
+        <button type="button" data-mb="1">1</button>
+        <button type="button" data-mb="2">2</button>
+        <button type="button" data-mb="5">5</button>
+        <button type="button" data-mb="10">10</button>
+      </div>
+
+      <fieldset class="row">
+        <legend>Farbe</legend>
+        <div class="segmented">
+          <input type="radio" name="color" id="c-color" value="color" checked>
+          <label for="c-color">Farbe</label>
+          <input type="radio" name="color" id="c-gray" value="gray">
+          <label for="c-gray">Graustufen</label>
+        </div>
+      </fieldset>
+
+      <label class="check ocr-check">
+        <input type="checkbox" id="opt-ocr">
+        <span>Durchsuchbar machen (vorhandenen Text übernehmen, sonst Texterkennung)</span>
+      </label>
+      <p id="ocr-info" class="info ocr-info" hidden></p>
+
+      <button id="go" class="primary" disabled>Verkleinern</button>
+      <button id="cancel" class="secondary" hidden>Abbrechen</button>
+
+      <div id="progress-wrap" hidden>
+        <progress id="progress" max="100" value="0"></progress>
+        <p id="status" class="info"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Speichern</h2>
+      <label class="check">
+        <input type="checkbox" id="opt-preview">
+        <span>Neue PDF vor dem Speichern / Teilen anzeigen</span>
+      </label>
+      <div id="default-folder-row" class="folder-row" hidden>
+        <span>Standardordner: <b id="default-folder-name">keiner</b></span>
+        <span class="folder-actions">
+          <button type="button" id="pick-default" class="small">Festlegen …</button>
+          <button type="button" id="clear-default" class="small" hidden>Entfernen</button>
+        </span>
+      </div>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <h2 id="result-title">Fertig</h2>
+      <p id="result-text"></p>
+
+      <div id="preview-wrap" hidden>
+        <p class="info" id="preview-info">Vorschau der neuen PDF:</p>
+        <div id="preview" class="preview"></div>
+      </div>
+
+      <div id="save-area" hidden>
+        <label for="target" class="block-label">Speichern in</label>
+        <select id="target"></select>
+        <button id="save" class="primary">Speichern</button>
+        <button type="button" id="make-default" class="link" hidden>Diesen Ordner als Standardordner festlegen</button>
+      </div>
+
+      <div class="buttons">
+        <a id="download" class="primary button" download>Herunterladen</a>
+        <button id="share" class="secondary" hidden>Teilen …</button>
+      </div>
+      <p id="save-info" class="info" hidden></p>
+    </section>
+
+    <p class="hint">
+      Hinweis: Die Seiten werden als Bilder neu aufgebaut. Dadurch lässt sich die Zielgröße zuverlässig einhalten;
+      Formularfelder und Links gehen aber verloren. Text bleibt nur mit „Durchsuchbar machen“ such- und markierbar.
+      <br><a href="scanner/" style="color: var(--accent); font-weight: 600;">→ Dokument-Scanner (Papier mit der Handykamera scannen)</a>
+    </p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

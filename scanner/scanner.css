@@ -1,0 +1,62 @@
+/* Ergänzungen zum Stil des PDF-Verkleinerers */
+:root { --accent: #1565c0; --accent-dark: #0d47a1; }
+
+label.button { display: block; position: relative; width: 100%; }
+label.button input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.scan-btn { font-size: 1.15rem; padding: 18px 16px; }
+label.primary.button:hover { background: var(--accent-dark); }
+
+.name-input {
+  flex: 1; min-width: 0; max-width: 260px; font: inherit; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text);
+}
+
+.pages-head { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.pages-head h2 { margin: 0; }
+.pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin-top: 10px; }
+.page { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.page-img {
+  position: relative; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--border);
+  border-radius: 8px; background: #8a8d93; overflow: hidden; cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+}
+.page-img img { max-width: 100%; max-height: 100%; display: block; background: #fff; }
+.page-num {
+  position: absolute; left: 4px; top: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: .75rem;
+  border-radius: 6px; padding: 1px 6px; font-weight: 600;
+}
+.page-actions { display: flex; gap: 2px; }
+.page-actions button {
+  width: 30px; height: 30px; padding: 0; font-size: .95rem; border-radius: 8px;
+  background: transparent; color: var(--text); border: 1px solid var(--border);
+}
+.page-actions button:disabled { opacity: .3; }
+
+#new-scan { margin-top: 14px; }
+.preview img { width: 100%; height: auto; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.hint a { color: var(--accent); font-weight: 600; }
+
+/* ---------- Editor ---------- */
+.editor {
+  position: fixed; inset: 0; z-index: 10; background: #000; color: #fff;
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.editor-top { text-align: center; padding: 10px; font-size: .95rem; color: #ddd; }
+.editor-stage { position: relative; flex: 1; min-height: 0; }
+#editor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.loupe {
+  position: absolute; top: 8px; width: 120px; height: 120px; border-radius: 50%;
+  border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.6); pointer-events: none; background: #000;
+}
+.editor-busy {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.6); font-size: 1.1rem; font-weight: 600;
+}
+.editor-bar { display: flex; gap: 8px; padding: 10px; }
+.ed-btn {
+  flex: 1; background: #2a2c31; color: #fff; border: 0; border-radius: 10px; padding: 14px 8px; font-size: .95rem;
+}
+.ed-btn.ok { background: var(--accent); }
+.ed-btn:disabled { opacity: .4; }
+body.editing { overflow: hidden; }
